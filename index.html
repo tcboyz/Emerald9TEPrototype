@@ -321,6 +321,7 @@ for(const b of $('pad').children){const k=b.dataset.k;b.onpointerdown=e=>{e.prev
 const hit=(x,z,r=.17)=>kHit(x,z,Math.min(r,.12))||solid.some(s=>x>s[0]-r&&x<s[2]+r&&z>s[1]-r&&z<s[3]+r);
 function size(){R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();if(!walk&&!tw)go(cur)}
 addEventListener('resize',size);$('bare').onclick=()=>{bare=!bare;document.body.classList.toggle('bare',bare);$('bare').setAttribute('aria-pressed',bare);$('bareText').textContent=bare?'Show buttons':'Hide buttons';shift()};
+$('bare').click(); // start with the buttons hidden
 const navRO=new ResizeObserver(()=>{const h=$('nav').offsetHeight;$('hint').style.bottom=h+26+'px';$('pad').style.bottom=(h?h+64:24)+'px'});navRO.observe($('nav'));
 let last=0;const p3=new T.Vector3();
 function frame(t){const dt=Math.min(.05,(t-last)/1000);last=t;const kt=kOpen?1:0;if(ko!==kt){ko=calm.matches?kt:ko+Math.sign(kt-ko)*Math.min(Math.abs(kt-ko),dt*.7);for(const g of panels)g.userData.f(ease(ko))}
