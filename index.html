@@ -105,7 +105,9 @@ function build(h){panels=[];S.remove(walls);walls.traverse(q=>q.geometry?.dispos
  skins(h);kitchenGlass(h);if(lay==='solo'){bathTiles(h);gate(h)}
  // hinged doors: hinge point, leaf length, angle closed, angle open (0 = towards the kitchen side wall)
  const dh=Math.min(2.06,h),PI=Math.PI,leaf=(L,mt,grip=1)=>{const g=new T.Group(),q=new T.Mesh(new T.BoxGeometry(L,dh-.01,.042),mt);q.position.set(L/2,dh/2,0);q.castShadow=q.receiveShadow=true;g.add(q);
-  if(grip&&dh>1)for(const z of [.045,-.045]){const k=new T.Mesh(new T.BoxGeometry(.12,.02,.018),m.dark);k.position.set(L-.11,1,z);g.add(k)}walls.add(g);return g};
+  if(mt===m.door&&dh>1.04){for(const d of [1,-1]){const add=(geo,z,turn)=>{const k=new T.Mesh(geo,silver);k.position.set(L-.07,1,z*d);if(turn)k.rotation.x=Math.PI/2;k.castShadow=true;g.add(k);return k};
+   add(new T.CylinderGeometry(.032,.034,.01,32),.026,1);add(new T.CylinderGeometry(.011,.014,.035,20),.046,1);add(new T.SphereGeometry(.031,32,20),.08).scale.z=.78}}
+  else if(grip&&dh>1)for(const z of [.045,-.045]){const k=new T.Mesh(new T.BoxGeometry(.12,.02,.018),m.dark);k.position.set(L-.11,1,z);g.add(k)}walls.add(g);return g};
  for(const [x,y,L,c,o] of [[273,86,.87,0,PI/2],[305,203,.81,PI,PI*1.5],[305,316,.81,PI,PI/2],[381,281.5,.71,PI*1.5,PI]]){const g=leaf(L,m.door);g.position.set(X(x),0,Z(y));move(g,v=>g.rotation.y=c+(o-c)*v)}
  {const l=.333,a=leaf(l,m.white,0),b=leaf(l,m.white);a.position.set(X(523),0,Z(274.5));move(a,v=>{const q=-PI/2+(PI/2-.09)*v;a.rotation.y=q;b.position.set(a.position.x+l*Math.cos(q),0,a.position.z-l*Math.sin(q));b.rotation.y=PI-q})}
 }
@@ -289,6 +291,7 @@ box(515.4,484,516,626,.72,.74,glow,{ns:1});for(const y of [512,590]){const l=new
 }
 const kHit=(x,z,q)=>{const w=(a,b,c,d)=>x>X(c)-q&&x<X(a)+q&&z>Z(d)-q&&z<Z(b)+q;if(!kOpen&&(w(203,82,273,89)||lay==='solo'&&w(193,25,284,31)||w(305,200,370,206)||w(305,313,370,319)||w(378,225,384,282)||w(520,222,526,275)))return true;if(lay==='old')return false;return w(67,198,115,209)||w(184,91,190,kOpen?150:207)||!kOpen&&w(115,203,190,209)};
 // every painted wall and wall top follows the chosen paint; only the original layout keeps its wood slat feature
+const silver=M('#b4b9be',{metalness:.45,roughness:.25});
 const milk=M('#f7f2e6',{roughness:.38,metalness:.08});
 function gate(h){const top=Math.min(2.2,h),y=28,
  grille=(L,n)=>{const g=new T.Group(),H1=top-.07,cy=.03+H1/2,bar=(x,v,w,t,d)=>{const q=new T.Mesh(new T.BoxGeometry(w,t,d),milk);q.position.set(x,v,0);q.castShadow=true;g.add(q)};
